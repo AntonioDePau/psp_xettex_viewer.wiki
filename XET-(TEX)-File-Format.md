@@ -15,3 +15,18 @@
 | 0x18          | 4             | A055 0700     | 480672                 | Offset to files' names |
 
 The rest is padding up to and including 0x2F
+
+# File list structure
+(Example from TITLE.XET)
+![filelist_format](https://user-images.githubusercontent.com/23122727/93706477-72b0c700-fb1e-11ea-83e9-fe3de740aa8c.png)
+
+|  Offset       |  Byte length  | Example value | Converted value        |  Information  |
+| :------------ | :-----------: | :-----------: | ---------------------- | ------------- |
+| 0x075480      | 4             | 0500 0000     | 5                      | BPP (5 => 8bpp, 4 => 4bpp)   |
+| 0x075484      | 4             | 0000 0000     | 0                      | File number (starting at 0)  |
+| 0x075488      | 4             | 0000 0000     | 0                      | Unknown value    |
+| 0x07548C      | 4             | 3004 0200     | 132144                 | File info offset |
+
+The next file is at 0x075490 and so on.
+
+The file list is followed by a padding that seems to be: File list length + (16 null bytes * 2 * File count)
